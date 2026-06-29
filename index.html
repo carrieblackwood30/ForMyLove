@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Для тебя ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="container" id="app">
+    <!-- Экран 1: Опросник -->
+    <section id="quizScreen" class="screen">
+      <h1 id="question">Добро пожаловать Айболиточка💖</h1>
+      <div id="answers" class="answers"></div>
+      <button id="startBtn" class="primary">Начать</button>
+    </section>
+
+    <!-- Экран 2: Собери слово -->
+    <section id="wordScreen" class="screen" style="display:none;">
+      <h1>Собери фразу</h1>
+      <p class="hint">Кликни буквы в правильном порядке, чтобы собрать фразу</p>
+      <div id="phraseIndicator" class="phrase-indicator" aria-live="polite"></div>
+      <div id="tiles" class="tiles"></div>
+      <div id="wordFeedback" class="feedback"></div>
+      <button id="skipWord" class="secondary">Пропустить</button>
+    </section>
+
+    <!-- Экран 3: Поймай сердечки -->
+    <section id="catchScreen" class="screen" style="display:none;">
+      <h1>Поймай все сердечки</h1>
+      <p>Нажимай на сердечки. Счёт: <span id="score">0</span>/20</p>
+      <div class="gameArea" id="catchArea" aria-label="Игровая зона"></div>
+      <button id="skipCatch" class="secondary">Пропустить</button>
+    </section>
+
+    <!-- Экран 4: Финал -->
+    <section id="finalScreen" class="screen" style="display:none;">
+      <h1 id="finalTitle">Ты очень милая 💖</h1>
+
+      <!-- Музыкальная панель: плей/пауза и подсказка -->
+      <div class="musicPanel">
+        <button id="musicToggle" class="secondary" style="display:none;">Пауза</button>
+        <span class="musicHint">Песня: Photograph — Ed Sheeran (помести файл src/Photograph.mp3)</span>
+      </div>
+
+      <img src="src/MyLove.jpeg" alt="My Love" class="final-photo" />
+      <p class="final-text">и я рад, что мы познакомились</p>
+      <button id="restartBtn" class="primary">Пройти снова</button>
+
+      <!-- Скрытый аудио элемент (путь можно заменить) -->
+      <audio id="finalAudio" src="src/Photograph.mp3" crossorigin="anonymous"></audio>
+    </section>
+  </main>
+
+  <!-- Экран-подсказка для разблокировки звука (показывается только если автоплей заблокирован) -->
+  <div id="audioUnlock" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9999;">
+    <div style="background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);padding:20px;border-radius:12px;text-align:center;color:#fff;">
+      <p style="margin:0 0 12px;font-size:1.05rem;">Нажми, чтобы включить музыку и увидеть сердечки в такт</p>
+      <button id="unlockBtn" style="padding:10px 16px;border-radius:10px;border:none;background:#ff4d6d;color:#fff;font-weight:700;">Включить звук</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
